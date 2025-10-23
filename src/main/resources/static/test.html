@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>테스트 페이지</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #2d3436;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .info-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #74b9ff;
+        }
+        .success {
+            color: #00b894;
+            font-weight: bold;
+        }
+        .time {
+            background: #2d3436;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            margin: 20px 0;
+            font-family: monospace;
+        }
+        .back-button {
+            display: inline-block;
+            background: #74b9ff;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 테스트 페이지</h1>
+        
+        <div class="info-box">
+            <h3>✅ 페이지 로드 성공!</h3>
+            <p>Spring Boot의 static 폴더에서 HTML 파일이 정상적으로 서빙되고 있습니다.</p>
+        </div>
+        
+        <div class="time" id="current-time">
+            현재 시간이 여기에 표시됩니다...
+        </div>
+        
+        <div class="info-box">
+            <h3>📋 접속 정보</h3>
+            <p><strong>URL:</strong> <code>localhost:8080/test.html</code></p>
+            <p><strong>파일 위치:</strong> <code>src/main/resources/static/test.html</code></p>
+            <p><strong>서버:</strong> <span class="success">Spring Boot 실행 중</span></p>
+        </div>
+        
+        <a href="/" class="back-button">← 메인 페이지로 돌아가기</a>
+    </div>
+    
+    <script>
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleString('ko-KR', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            document.getElementById('current-time').textContent = timeString;
+        }
+        
+        // 페이지 로드 시 시간 표시
+        updateTime();
+        
+        // 1초마다 시간 업데이트
+        setInterval(updateTime, 1000);
+        
+        console.log('테스트 페이지가 성공적으로 로드되었습니다!');
+    </script>
+</body>
+</html>
